@@ -1,0 +1,88 @@
+{
+  "clipper-instagram-1": {
+    "hash": "2b4bf15a4777",
+    "files": [
+      "clipper-instagram-1-01.png"
+    ],
+    "zip": "clipper-instagram-1.zip",
+    "size": [
+      1440,
+      1800
+    ]
+  },
+  "clipper-instagram-2": {
+    "hash": "4512e1139c2c",
+    "files": [
+      "clipper-instagram-2-01.png"
+    ],
+    "zip": "clipper-instagram-2.zip",
+    "size": [
+      1440,
+      2560
+    ],
+    "video": "clipper-instagram-2.mp4",
+    "video_hash": "1a9d7681a080"
+  },
+  "clipper-instagram-3": {
+    "hash": "453552a385b8",
+    "files": [
+      "clipper-instagram-3-01.png",
+      "clipper-instagram-3-02.png",
+      "clipper-instagram-3-03.png",
+      "clipper-instagram-3-04.png",
+      "clipper-instagram-3-05.png",
+      "clipper-instagram-3-06.png"
+    ],
+    "zip": "clipper-instagram-3.zip",
+    "size": [
+      1440,
+      1800
+    ]
+  },
+  "viewx-instagram-1": {
+    "hash": "12540faadf11",
+    "files": [
+      "viewx-instagram-1-01.png",
+      "viewx-instagram-1-02.png",
+      "viewx-instagram-1-03.png",
+      "viewx-instagram-1-04.png",
+      "viewx-instagram-1-05.png",
+      "viewx-instagram-1-06.png"
+    ],
+    "zip": "viewx-instagram-1.zip",
+    "size": [
+      1440,
+      1800
+    ]
+  },
+  "viewx-instagram-2": {
+    "hash": "f3e3a2d8a3b0",
+    "files": [
+      "viewx-instagram-2-01.png",
+      "viewx-instagram-2-02.png",
+      "viewx-instagram-2-03.png",
+      "viewx-instagram-2-04.png"
+    ],
+    "zip": "viewx-instagram-2.zip",
+    "size": [
+      1440,
+      1800
+    ]
+  },
+  "viewx-instagram-3": {
+    "hash": "d47688e56e6d",
+    "files": [
+      "viewx-instagram-3-01.png",
+      "viewx-instagram-3-02.png",
+      "viewx-instagram-3-03.png",
+      "viewx-instagram-3-04.png",
+      "viewx-instagram-3-05.png",
+      "viewx-instagram-3-06.png"
+    ],
+    "zip": "viewx-instagram-3.zip",
+    "size": [
+      1440,
+      1800
+    ]
+  }
+}
