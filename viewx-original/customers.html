@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Leadmesh 고객 DB</title>
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./customers.css?v=3">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <a class="back" id="vxBack" href="./index.html">← 대시보드</a>
+  <a class="queue-link" id="leadDbLink" href="./lead-db.html">리드 DB</a>
+  <h1>고객 DB</h1><span class="meta" id="publicNote">공개 공유본 · 운영 권한이 필요한 기능은 원본에서만 사용 가능</span>
+    <span id="lockState" class="pill" role="status">잠김</span>
+  <button type="button" id="lockBtn" hidden>잠금</button>
+</header>
+<nav class="vxmenu" id="vxMenu" aria-label="주요 메뉴" hidden><a href="./index.html?seller=viewx#triggers/review">트리거</a><a href="./lead-db.html?seller=viewx&amp;stage=review">리드</a><a href="./customers.html?seller=viewx" aria-current="page">고객 DB</a></nav>
+<main id="main">
+<p class="note">공개 출처에서 확인한 리드를 이 대시보드에서 함께 봅니다. 비공개 업로드는 이 브라우저 안에서만 처리·암호화되며 서버로 전송되지 않습니다. 팀과 자동으로 공유되지 않으니 백업 파일로 옮기세요. 자동 발송·자동 실행 없음.</p>
+
+<section aria-labelledby="hSrc" id="srcSec">
+  <h2 id="hSrc">전체 수집 고객 원장 <small id="srcMeta"></small></h2>
+  <p class="hint">공개 출처에서 수집한 기업과 신호 이벤트입니다. 이메일 주소는 공식 페이지에 그대로 게시된 문자열만 표시하며 전달 가능성을 보장하지 않습니다. 자동 발송 없음.</p>
+  <div class="row"><label>검색 <input id="srcQ" type="search" autocomplete="off" placeholder="회사·신호·출처"></label>
+  <label>프로필 <select id="srcProfile"><option value="">전체</option></select></label>
+  <label>단계 <select id="srcStage"><option value="">전체</option></select></label>
+  <label>구분 <select id="srcSeg"><option value="">전체</option></select></label></div>
+  <p id="srcCount" class="hint" role="status" aria-live="polite"></p>
+  <div id="srcList" class="list srclist"></div>
+  <nav class="pager" aria-label="원장 페이지"><button type="button" class="ghost" id="srcPrev">이전</button><span id="srcPage" role="status"></span><button type="button" class="ghost" id="srcNext">다음</button></nav>
+</section>
+
+<details id="legacySec" class="legacy"><summary>기존 원장·변경 이력</summary>
+<section aria-labelledby="hPub">
+  <h2 id="hPub">공개 조직 보관소 <small id="pubMeta"></small></h2>
+  <div class="row"><label>검색 <input id="pubQ" type="search" autocomplete="off"></label>
+  <label>상태 <select id="pubStatus"><option value="">전체</option></select></label></div>
+  <div id="pubCounts" class="counts" role="status"></div>
+  <div id="pubList" class="list"></div>
+</section>
+</details>
+
+<section aria-labelledby="hPriv">
+  <h2 id="hPriv">비공개 업로드 (4개 출처)</h2>
+  <form id="unlockForm" autocomplete="off">
+    <p id="unlockHelp">암호문을 입력해 잠금 해제하세요. 처음이면 새 보관함이 만들어집니다(8자 이상). 암호문은 저장되지 않으며 분실 시 복구할 수 없습니다.</p>
+    <label>암호문 <input id="pass" type="password" autocomplete="off" minlength="8" required></label>
+    <button type="submit" id="unlockBtn">잠금 해제</button>
+    <span id="unlockMsg" role="alert"></span>
+  </form>
+  <div id="vault" hidden>
+    <div id="privCounts" class="counts" role="status"></div>
+    <form id="upForm">
+      <div class="row">
+        <label>출처 <select id="src">
+          <option value="customer_db">고객 DB</option>
+          <option value="sales">영업</option>
+          <option value="exec_contacts">승인된 임원 개인 연락처</option>
+          <option value="company_mail">수집 회사 메일 DB</option></select></label>
+        <label>CSV/TSV/XLSX(.xlsx) 파일 <input id="file" type="file" accept=".csv,.tsv,.txt,.xlsx,text/csv,text/tab-separated-values"></label>
+      </div>
+      <button type="button" id="tplBtn" class="ghost">예시 템플릿 CSV(가상 데이터)</button>
+      <p class="hint">열 이름(회사, 이메일, 연락처, 도메인, 메모 / company, email, contact, domain, note)은 모두 선택 사항입니다. 임원 개인 연락처는 본인 동의·권한이 있는 것만 올리세요.</p>
+    </form>
+    <div id="preview" hidden>
+      <h3>미리보기 <small id="pvMeta"></small></h3>
+      <div class="scroll"><table id="pvTable"><caption class="sr">업로드 미리보기(개인정보는 일부 가림)</caption></table></div>
+      <button type="button" id="confirmBtn">확인하고 저장</button>
+      <button type="button" id="cancelBtn" class="ghost">취소</button>
+    </div>
+    <h3>비공개 요약 (건수만)</h3>
+    <div class="row"><label>출처 필터 <select id="fSrc"><option value="">전체</option></select></label>
+    <label>상태 필터 <select id="fSt"><option value="">전체</option><option value="ok">문법 정상</option><option value="bad">문법 오류</option><option value="none">이메일 없음</option><option value="match">공개 보관소 도메인 일치</option><option value="dup">중복</option></select></label></div>
+    <div id="privSummary" class="list"></div>
+    <h3>검증 기록 <small id="verMeta"></small></h3>
+    <p class="hint">직접 원문을 열어 확인한 공식 https 주소와 확인 날짜만 기록합니다. 자동 확인·전달 보장 아님. 주소를 추측하지 않습니다.</p>
+    <div class="row"><label>검색(회사·이메일·도메인·메모) <input id="verQ" type="search" autocomplete="off"></label><button type="button" id="verPrev" class="ghost">이전</button><button type="button" id="verNext" class="ghost">다음</button></div>
+    <div class="scroll"><table id="verTable"><caption class="sr">레코드별 검증 상태</caption></table></div>
+    <form id="verForm" hidden>
+      <p id="verWho"></p>
+      <label>원문 https 주소 <input id="verUrl" type="url" inputmode="url" placeholder="https://" required></label>
+      <label>확인한 날짜 <input id="verDate" type="date" required></label>
+      <label class="chk"><input id="verChk" type="checkbox"> 이 주소가 원문에 그대로 있는 것을 확인</label>
+      <button type="submit">검증 기록 저장</button> <button type="button" id="verCancel" class="ghost">취소</button>
+      <span id="verMsg" role="alert"></span>
+    </form>
+    <h3>암호화 백업</h3>
+    <div class="row">
+      <button type="button" id="expBtn">암호화 백업 내보내기</button>
+      <label class="filebtn">백업 가져오기 <input id="impFile" type="file" accept=".json,application/json"></label>
+      <button type="button" id="wipeBtn" class="ghost danger">이 브라우저의 보관함 삭제</button>
+    </div>
+    <p class="hint">평문 CSV 내보내기는 제공하지 않습니다. 다른 기기에서는 암호화 백업을 가져온 뒤 같은 암호문으로 엽니다.</p>
+    <h3>기록 <small>(변경 불가, 건수만)</small></h3>
+    <ol id="log" class="log"></ol>
+  </div>
+</section>
+<details class="vxmore" id="vxMore" hidden><summary>이전 초안 · 현장 실측</summary><p><a href="./index.html?seller=viewx#leads">기존 초안·상세</a> <a href="./viewx-field.html">현장 실측</a></p></details>
+<div id="live" class="sr" aria-live="polite"></div>
+</main>
+<script src="./customers-queue-link.js?v=2" defer></script>
+<script src="./customer-db-xlsx.js" defer></script>
+<script src="./customers.js?v=4" defer></script>
+</body>
+</html>

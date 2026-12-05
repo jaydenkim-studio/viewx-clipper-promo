@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>뷰엑스 현장 수집 현황</title>
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./viewx-field.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <nav aria-label="돌아가기"><a class="back" href="./lead-db.html?seller=viewx">← 리드 DB</a></nav>
+  <h1>뷰엑스 현장 수집 현황</h1>
+</header>
+<main id="main">
+  <p class="note">읽기 전용 현황판입니다. 서버에 아무것도 쓰지 않으며 연락처·개인정보는 표시하지 않습니다. 60초마다 자동으로 다시 읽습니다.</p>
+  <p id="loadMsg" class="msg" role="status" aria-live="polite">불러오는 중…</p>
+
+  <section aria-labelledby="hSt">
+    <h2 id="hSt">상태</h2>
+    <p id="statusBadge" class="badge" role="status">확인 중</p>
+    <p id="statusDetail" class="hint"></p>
+    <dl class="kv">
+      <dt>현재 시각 (KST)</dt><dd id="nowKst" aria-hidden="true">-</dd>
+      <dt>가동 시간</dt><dd id="uptime">-</dd>
+      <dt>마지막 갱신</dt><dd id="updated">-</dd>
+      <dt>마지막 사이클</dt><dd id="lastCycle">-</dd>
+    </dl>
+  </section>
+
+  <section aria-labelledby="hPh">
+    <h2 id="hPh">구간별 진행 (실제 vs 계획)</h2>
+    <div id="phases" class="phases"></div>
+  </section>
+
+  <section aria-labelledby="hNet">
+    <h2 id="hNet">경과 시간 vs 요청 처리 시간</h2>
+    <div class="stats" id="netStats"></div>
+    <p class="hint">두 값은 서로 다른 개념이라 빼거나 나누지 않습니다.</p>
+  </section>
+
+  <section aria-labelledby="hMx">
+    <h2 id="hMx">기준선 대비 신규</h2>
+    <div class="stats hero" id="hintStat"></div>
+    <p class="hint">신규 유효 신호 = 새로 확인된 유효 신호, 기존 후보 새 신호 = 이미 있던 후보에 추가된 신호입니다.</p>
+    <div class="stats" id="stats"></div>
+    <div class="stats" id="autoStat"></div>
+  </section>
+
+  <section aria-labelledby="hRc">
+    <h2 id="hRc">최근 확인 근거 <small>(검증된 신호 우선, 최대 10건)</small></h2>
+    <p><a class="back" href="./lead-db.html?seller=viewx">검증된 후보·원문 전체 →</a></p>
+    <ul id="recent" class="list" aria-label="최근 항목"></ul>
+    <p id="recentEmpty" class="hint" hidden>표시할 최근 항목이 없습니다.</p>
+  </section>
+</main>
+<script src="./viewx-field.js"></script>
+</body>
+</html>

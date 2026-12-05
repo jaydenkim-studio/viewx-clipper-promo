@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>리드 DB</title>
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./lead-db.css?v=6">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <a class="vxhome" id="vxHome" href="./index.html?seller=viewx" hidden><img src="./assets/icon.svg" alt="" width="22" height="22"><span>← 홈</span></a>
+  <h1 id="title">리드 DB</h1><span class="meta" id="publicNote">공개 공유본 · 운영 권한이 필요한 기능은 원본에서만 사용 가능</span>
+  <nav class="topnav" id="oldNav" aria-label="돌아가기"><a class="back" id="backLink" href="./index.html">← 대시보드</a><a class="back" id="custLink" href="./customers.html">고객 DB</a><a class="back" href="./viewx-field.html" id="fieldLink">현장 실측</a><a class="back" href="./index.html?seller=viewx#leads" id="legacyLink">기존 초안·상세</a></nav>
+</header>
+<nav class="vxmenu" id="vxMenu" aria-label="주요 메뉴" hidden><a href="./index.html?seller=viewx#triggers/review">트리거</a><a href="./lead-db.html?seller=viewx&amp;stage=review" aria-current="page">리드</a><a href="./customers.html?seller=viewx">고객 DB</a></nav>
+<main id="main">
+  <div class="tabs" role="tablist" aria-label="리드 단계">
+    <button type="button" role="tab" id="tab-review" data-tab="review" aria-selected="true">검토 <span class="cnt" id="cnt-review">0</span></button>
+    <button type="button" role="tab" id="tab-pending" data-tab="pending" aria-selected="false">제안대기 <span class="cnt" id="cnt-pending">0</span></button>
+    <button type="button" role="tab" id="tab-done" data-tab="done" aria-selected="false">제안완료 <span class="cnt" id="cnt-done">0</span></button>
+  </div>
+  <p id="loadMsg" class="msg" role="status" aria-live="polite">불러오는 중…</p>
+  <details class="notice" id="noticeBox"><summary>저장·연락 유의사항</summary>
+  <p class="note strong" id="localNote">이 기기/브라우저에만 저장, 팀 동기화 안 됨. 발송은 이 페이지가 하지 않습니다(메일 연동·자동 발송 없음). 연락처는 공식 도메인의 대표/부서 주소(공개 출처 확인 30일 이내)만 사용 대상이며, 확인일이 오래되었거나 수신거부 의사가 있으면 연락하지 마세요. 연락처가 없는 리드도 표시됩니다.</p>
+  </details>
+  <section id="panel" role="tabpanel" aria-live="polite">
+    <div class="bar" id="bar"></div>
+    <div class="bar"><input type="search" id="q" aria-label="회사명 검색" placeholder="회사명 검색" autocomplete="off"><span id="emailFilter" hidden><label for="emailSel">이메일</label> <select id="emailSel"><option value="all">전체</option><option value="yes">이메일 있음</option><option value="no">이메일 없음</option></select> <span class="meta" id="emailCount" aria-live="polite"></span></span></div>
+    <ul class="list" id="list"></ul>
+    <div class="bar" id="pager" hidden></div>
+    <p class="msg" id="empty" hidden>표시할 항목이 없습니다.</p>
+  </section>
+  <details class="vxmore" id="vxMore" hidden><summary>이전 초안 · 현장 실측</summary><p><a href="./index.html?seller=viewx#leads" id="legacyLink2">기존 초안·상세</a> <a href="./viewx-field.html" id="fieldLink2">현장 실측</a></p></details>
+  <section class="backup" aria-labelledby="hBk">
+    <h2 id="hBk">백업 · 이력</h2>
+    <div class="row">
+      <button type="button" id="bkExport">상태 백업 내보내기(JSON)</button>
+      <label class="file">상태 가져오기<input type="file" id="bkImport" accept="application/json,.json"></label>
+    </div>
+    <p class="msg" id="bkMsg" role="status" aria-live="polite"></p>
+    <h3>전체 이력 (최근 50건)</h3>
+    <ol class="hist" id="histAll"></ol>
+  </section>
+</main>
+<script src="./lead-db-proposal.js?v=1"></script>
+<script src="./lead-db.js?v=15"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+.vxh{--vx-bg:#f4f6fa;--vx-panel:#fff;--vx-tile:#f1f5fb;--vx-tile-hi:#e6eefb;--vx-text:#0f1b2d;--vx-mut:#53627a;--vx-bd:#d5deec;--vx-ac:#1d4ed8;--vx-acs:#e3ecff;--vx-warn:#8a4b00;--vx-warns:#fff1d6;--vx-focus:#1d4ed8;
+display:grid;gap:10px;min-width:0;max-width:100%;color:var(--vx-text);color-scheme:light}
+@media (prefers-color-scheme:dark){.vxh{--vx-bg:#0c121c;--vx-panel:#121a28;--vx-tile:#1a2538;--vx-tile-hi:#223250;--vx-text:#eaf0fb;--vx-mut:#a3b1c8;--vx-bd:#2a3a55;--vx-ac:#8db4ff;--vx-acs:#1f3560;--vx-warn:#ffcf8a;--vx-warns:#3a2a10;--vx-focus:#8db4ff;color-scheme:dark}}
+.vxh *{box-sizing:border-box;min-width:0}
+.vxh-head{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.vxh h1{font-size:18px;line-height:1.2;margin:0;letter-spacing:-.01em}
+.vxh-counts{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.vxh-group,.vxh-log{background:var(--vx-panel);border:1px solid var(--vx-bd);border-radius:14px;padding:10px 12px;color:var(--vx-text)}
+.vxh-gt{display:flex;align-items:baseline;gap:4px 8px;flex-wrap:wrap;margin-bottom:6px}
+.vxh-side{font-size:12px;color:var(--vx-mut)}
+.vxh h2.vxh-gh{font-size:13.5px;line-height:1.3;margin:0;font-weight:700}
+.vxh-log>.vxh-gh{margin-bottom:6px!important}
+.vxh-group{position:relative}
+.vxh-cards{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
+.vxh-group.lead .vxh-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vxh-group.trig .vxh-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.vxh-group.cust .vxh-cards{grid-template-columns:minmax(0,1fr)}
+.vxh-card{display:flex;flex-direction:column;justify-content:center;gap:1px;min-height:56px;padding:8px 10px;border:1px solid var(--vx-bd);border-radius:12px;background:var(--vx-tile);color:var(--vx-text);text-decoration:none;position:relative}
+.vxh-card:hover{border-color:var(--vx-ac);background:var(--vx-tile-hi)}
+.vxh-card:focus-visible,.vxh-field:focus-visible,.vxh-more summary:focus-visible{outline:3px solid var(--vx-focus);outline-offset:2px}
+.vxh-n{font-size:26px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums;color:var(--vx-text)}.vxh-n.na{color:var(--vx-mut)}
+.vxh-l{font-size:12.5px;line-height:1.25;color:var(--vx-mut);word-break:keep-all;overflow-wrap:normal;hyphens:manual}
+.vxh-card.wide{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding-right:36px}
+.vxh-go{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--vx-ac)}
+.vxh-meta{margin:6px 0 0;font-size:12px;line-height:1.45;color:var(--vx-mut);overflow-wrap:anywhere}
+.vxh-meta.warn,.vxh-warn{color:var(--vx-warn);background:var(--vx-warns);padding:5px 9px;border-radius:9px}
+.vxh>.vxh-meta{margin:0 2px}
+.vxh-rows{list-style:none;margin:0;padding:0 0 0 12px;display:grid;gap:0;border-left:2px solid var(--vx-bd)}
+.vxh-row{position:relative;padding:7px 0 7px 10px;overflow-wrap:anywhere}
+.vxh-row::before{content:"";position:absolute;left:-18px;top:13px;width:8px;height:8px;border-radius:50%;background:var(--vx-ac);border:2px solid var(--vx-panel)}
+.vxh-rt{display:flex;flex-wrap:wrap;gap:3px 8px;align-items:baseline;font-size:13.5px;line-height:1.35}
+.vxh-rtitle{font-weight:600}
+.vxh-tag{font-size:11px;padding:1px 7px;border-radius:99px;background:var(--vx-acs);color:var(--vx-ac);white-space:nowrap}
+.vxh-rd{font-size:12.5px;line-height:1.4;color:var(--vx-mut)}
+.vxh-time{display:block;font-size:11.5px;color:var(--vx-mut);font-variant-numeric:tabular-nums}
+.vxh-empty,.vxh-warn{margin:4px 0;font-size:13px}.vxh-empty{color:var(--vx-mut)}
+.vxh-more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:13px;color:var(--vx-ac);border-radius:8px}
+.vxh-field{display:inline-flex;align-items:center;min-height:44px;margin-top:2px;font-size:12.5px;color:var(--vx-ac);border-radius:8px}
+@media (max-width:359px){.vxh-n{font-size:23px}.vxh-card{padding:8px}}
+@media (min-width:720px){
+.vxh-counts{grid-template-columns:repeat(6,minmax(0,1fr))}
+.vxh-group.trig{grid-column:span 2}.vxh-group.lead{grid-column:span 3}.vxh-group.cust{grid-column:span 1}
+.vxh-group.cust .vxh-card{min-height:100%}
+.vxh-n{font-size:30px}}
+@media (min-width:960px){.vxh-counts{grid-template-columns:2fr 3fr 1.3fr}.vxh-group.trig,.vxh-group.lead,.vxh-group.cust{grid-column:auto}}
+@media (prefers-reduced-motion:no-preference){.vxh-card{transition:border-color .15s,background .15s}}
